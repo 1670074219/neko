@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NekoSpace | My Personal Blog</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"M PLUS Rounded 1c"', 'sans-serif'],
+            },
+            colors: {
+              neko: {
+                50: '#fff0f5',
+                100: '#ffe4ef',
+                200: '#ffcce3',
+                300: '#ff9ec6',
+                400: '#ff66a3',
+                500: '#ff3385',
+                600: '#e6005c',
+                800: '#99003d',
+              },
+              ink: '#18181b', // Zinc-900 for that manga ink look
+            },
+            animation: {
+              'bounce-slow': 'bounce 3s infinite',
+              'float': 'float 6s ease-in-out infinite',
+              'wiggle': 'wiggle 1s ease-in-out infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-6px)' },
+              },
+              wiggle: {
+                '0%, 100%': { transform: 'rotate(-2deg)' },
+                '50%': { transform: 'rotate(2deg)' },
+              }
+            },
+            boxShadow: {
+              'comic': '4px 4px 0px 0px #18181b',
+              'comic-lg': '6px 6px 0px 0px #18181b',
+              'comic-hover': '6px 6px 0px 0px #18181b',
+              'comic-sm': '2px 2px 0px 0px #18181b',
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 12px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #fff; 
+        border-left: 2px solid #18181b;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #ff9ec6; 
+        border: 2px solid #18181b;
+        border-radius: 99px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #ff66a3; 
+      }
+      
+      /* Manga Screentone Background */
+      .bg-manga-dots {
+        background-color: #fff0f5;
+        background-image: radial-gradient(#ff9ec6 20%, transparent 20%), radial-gradient(#ff9ec6 20%, transparent 20%);
+        background-position: 0 0, 10px 10px;
+        background-size: 20px 20px;
+      }
+
+      /* Grid Paper Background */
+      .bg-grid-pattern {
+        background-size: 40px 40px;
+        background-image: linear-gradient(to right, #ffe4ef 1px, transparent 1px),
+                          linear-gradient(to bottom, #ffe4ef 1px, transparent 1px);
+        background-color: #fff;
+      }
+      
+      /* Text Stroke Utility for Titles */
+      .text-stroke {
+        -webkit-text-stroke: 2px #18181b; /* Black stroke */
+        paint-order: stroke fill;
+        color: white;
+      }
+      
+      .text-stroke-pink {
+        -webkit-text-stroke: 4px #ff9ec6;
+        paint-order: stroke fill;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "@google/genai": "https://esm.sh/@google/genai@^1.38.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-manga-dots text-ink font-sans selection:bg-neko-400 selection:text-white overflow-x-hidden">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
